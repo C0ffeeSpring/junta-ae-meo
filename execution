@@ -1,0 +1,134 @@
+<?php
+
+/*
+//Testar a conexão com o banco de dados
+require_once("util/Conexao.php");
+
+$conexao = Conexao::getConexao();
+print_r($conexao);
+exit;
+*/
+
+require_once("modelo/Artista.php");
+require_once("dao/ArtistaDAO.php");
+
+$artistaDAO = new ArtistaDAO();
+
+do {
+    echo "\n\n---CADASTRO DE ARTISTAS----\n";
+    echo "1- Inserir Ator\n";
+    echo "2- Inserir Banda \n";
+    echo "3- Inserir Cantor\n";
+    echo "4- Inserir dublador\n";
+    echo "5- Listar\n";
+    echo "6- Buscar\n";
+    echo "7- Excluir\n";
+    echo "0- Sair\n";
+
+    $opcao = readline("Informe a opção: ");
+
+    switch($opcao) {
+        case 1:
+            //Inserir
+            $ator = new Ator();
+            $ator->setNome(readline("Informe o nome : \n"));
+            $ator->setAnosCarreira(readline("Informe os anos de carreira:\n "));
+            $ator->setAtuacao(readline("Informe aonde atuou: \n"));
+            $ator->setOscar(readline("Informe os Oscars: \n"));
+
+            $artistaDAO->inserir($ator);            
+            break;
+
+        case 2:
+            $banda = new Banda();
+            $banda->setNome(readline("Informe o nome : \n"));
+            $banda->setAnosCarreira(readline("Informe os anos de carreira: \n"));
+            $banda->setGeneromusical(readline("Informe o gênero musical: \n"));
+            $banda->setAlbum(readline("Informe o álbum mais famoso: \n"));
+            $banda->setIntegrantes(readline("Informe os integrantes: \n"));
+
+            $artistaDAO->inserir($banda);
+            break;
+
+            case 3:
+            $cantor = new Cantor();
+            $cantor->setNome(readline("Informe o nome : \n"));
+            $cantor->setAnosCarreira(readline("Informe os anos de carreira: \n"));
+            $cantor->setGeneroMusical(readline("Informe o gênero musical: \n"));
+            $cantor->setAlbum(readline("Informe o álbum mais famoso: \n"));
+           
+
+            $artistaDAO->inserir($cantor);
+
+            break;
+
+            case 4:
+
+            $dublador = new Dublador();
+            $dublador->setNome(readline("Informe o nome : "));
+            $dublador->setAnosCarreira(readline("Informe os anos de carreira: "));
+            $dublador->setAtuacao(readline("Informe aonde o dublador atuou: "));
+           
+
+            $artistaDAO->inserir($dublador);
+
+                break;
+
+
+
+        case 5:
+            //Listar
+            $artistas = $artistaDAO->listar();
+            foreach($artistas as $a) {
+                echo $a . "\n";
+            }
+            
+            break;
+
+        case 6:
+            //Buscar
+            //1- Ler o ID do cliente a ser buscado
+            $id = readline("Informe o ID do cliente: ");
+
+            //2- Buscar o cliente no banco de dados pelo ID (DAO)
+            $artista = $artistaDAO->buscarPorId($id);
+
+            if($artista != null)
+                //3- Exibir os dados do cliente
+                echo $artista . "\n";
+            else
+                //3.1- OU mensagem que nenhum cliente foi encontrado
+                echo "Artista não encontrado!\n"; 
+
+            break;
+
+        case 7:
+            //1- Ler o ID do cliente a ser excluido
+            $id = readline("Informe o ID do cliente: ");
+
+            //2- Validar se o cliente existe (chamar o buscar do DAO)
+            //2.1-  Encerrar caso o cliente não exista
+            $artista = $artistaDAO->buscarPorId($id);
+            if($artista != null) {
+                //3- Excluir o cliente do banco de dados (chamar o DAO)
+                $artistaDAO->excluir($id);
+
+                //4- Mensagem que o cliente foi excluido com sucesso
+                echo "Artista excluído com sucesso!\n";
+            
+            } else
+                echo "Artista não encontrado!\n"; 
+
+            break;
+
+        case 0:
+            echo "Programa encerrado!\n";
+            break;
+
+        default:
+            echo "Opção inválida!\n";
+
+    }
+
+
+} while($opcao != 0);
